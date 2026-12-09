@@ -16,7 +16,7 @@ What is built: onboarding, auth screens, the tab shell, and the home tab wired t
 |---|---|---|
 | Framework | Flutter (Material), Dart SDK constraint `^3.6.2` | — |
 | HTTP | `http` | ^1.4.0 |
-| Local storage | `shared_preferences` | ^2.5.3 |
+| Local storage | `shared_preferences` (declared, with a helper in `core/storage_helper/` that no screen uses yet) | ^2.5.3 |
 | Toasts | `toastification` | ^3.0.3 |
 | Onboarding animation | `animate_do` | ^4.2.0 |
 | Page indicator | `smooth_page_indicator` | ^1.2.1 |
@@ -74,10 +74,10 @@ There are no environment variables and no API key. One external endpoint:
 ## How to use it
 
 1. **Onboarding** — swipe through the intro pages; the dots track the position and the content fades in with `animate_do`. Continue to the auth screens.
-2. **Login / Register** — form fields with validation; local state is kept through `shared_preferences`.
+2. **Login / Register** — form fields with email and password validators from `core/utils/validator_functions.dart`; a valid form navigates on to the shell.
 3. **Shell** — a fixed bottom navigation bar with Home, Cart, Favorite and Profile. Each tab is kept in a list of widgets, so switching tabs does not rebuild the others from scratch.
 4. **Home** — a `FutureBuilder` calls the categories endpoint: a progress indicator while waiting, an error message if the call fails, and the category tabs once the data arrives.
-5. **Cart** — a static layout of cart rows with the price summary; nothing can be added to it yet.
+5. **Cart** — a hardcoded sample row (a product name and `EGP 1000`) with quantity and remove buttons that have no handlers yet. Nothing can be added to it.
 6. **Favorite / Profile** — placeholders.
 
 ## Project structure
